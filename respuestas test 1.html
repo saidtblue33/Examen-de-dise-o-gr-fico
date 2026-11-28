@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Evaluación de Diseño Gráfico — Exámenes ICO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fondo de galería de Vincent van Gogh variando obras y tonos */
+        .galeria-vangogh-trivia {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .obra-vangogh {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.88) contrast(1.06) brightness(0.42);
+        }
+
+        .velo-galería-trivia {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.16), transparent 36%),
+                radial-gradient(circle at 80% 75%, rgba(185, 28, 44, 0.18), transparent 40%),
+                linear-gradient(180deg,rgba(21, 67, 165, 0.603) 0%, rgba(10, 23, 51, 0.88) 100%);
+        }
+
+        /* Encabezado superior con logo ICO */
+        .cabecera-logo-ico {
+            display: flex;
+            justify-content: center;
+            max-width: 780px;
+            margin: 0 auto 18px auto;
+        }
+
+        .sello-ico {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--bg-panel);
+            border: 2px solid var(--ico-navy);
+            border-bottom: 5px solid var(--ico-red);
+            padding: 10px 22px;
+            box-shadow:
+                0 0 0 3px var(--vg-yellow),
+                7px 7px 0px rgba(5, 11, 26, 0.8);
+        }
+
+        .sello-ico img {
+            height: 68px;
+            width: auto;
+            display: block;
+        }
+
+        .sello-ico-texto {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ico-navy);
+            line-height: 1.3;
+        }
+
+        .sello-ico-texto span {
+            display: block;
+            color: var(--ico-red);
+            font-size: 0.68rem;
+        }
+
+        /* Cajas artísticas */
+        .caja-artistica {
+            position: relative;
+            background:
+                linear-gradient(165deg, rgba(255, 253, 247, 0.98) 0%, rgba(246, 241, 228, 0.98) 100%);
+            border: 2px solid var(--ico-navy);
+            border-left: 7px solid var(--ico-blue);
+            padding: 24px 22px 20px;
+            margin-bottom: 26px;
+            box-shadow:
+                0 0 0 2px rgba(234, 179, 8, 0.35),
+                8px 8px 0px rgba(12, 36, 84, 0.25);
+        }
+
+        .caja-artistica legend {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ico-white);
+            background-color: var(--ico-navy);
+            border: 1.5px solid var(--vg-yellow);
+            padding: 6px 14px;
+            box-shadow: 3px 3px 0px var(--ico-red);
+        }
+
+        .separador-seccion-arte {
+            margin: 34px 0 26px;
+            padding: 14px 18px;
+            background-color: var(--ico-navy);
+            color: var(--bg-panel);
+            border-left: 6px solid var(--vg-yellow);
+            border-right: 6px solid var(--ico-red);
+            box-shadow: 6px 6px 0px rgba(5, 11, 26, 0.45);
+        }
+
+        .separador-seccion-arte h2 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--vg-yellow);
+            margin-bottom: 4px;
+        }
+
+        .separador-seccion-arte p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--ico-white);
+        }
+
+        /* Estilos específicos para el tablero de resultados */
+        .nombre-alumno-destacado {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--ico-navy);
+            margin-bottom: 16px;
+            border-bottom: 2px dashed rgba(12, 36, 84, 0.25);
+            padding-bottom: 10px;
+        }
+
+        .grid-metricas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .tarjeta-metrica {
+            padding: 16px 12px;
+            text-align: center;
+            border: 2px solid var(--ico-navy);
+            background-color: #fffdf7;
+            box-shadow: 4px 4px 0px rgba(12, 36, 84, 0.2);
+        }
+
+        .tarjeta-metrica.correctas {
+            border-bottom: 5px solid #15803d;
+        }
+
+        .tarjeta-metrica.incorrectas {
+            border-bottom: 5px solid var(--ico-red);
+        }
+
+        .tarjeta-metrica.promedio {
+            border-bottom: 5px solid var(--vg-yellow);
+            background-color: var(--ico-navy);
+            color: var(--ico-white);
+        }
+
+        .metrica-numero {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .tarjeta-metrica.correctas .metrica-numero { color: #15803d; }
+        .tarjeta-metrica.incorrectas .metrica-numero { color: var(--ico-red); }
+        .tarjeta-metrica.promedio .metrica-numero { color: var(--vg-yellow); }
+
+        .metrica-etiqueta {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+
+        .caja-mensaje-gracioso {
+            margin-top: 18px;
+            padding: 16px 18px;
+            background-color: rgba(234, 179, 8, 0.16);
+            border: 2px solid var(--vg-ochre);
+            border-left: 6px solid var(--ico-red);
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            color: var(--ico-navy);
+            line-height: 1.5;
+        }
+
+        .caja-mensaje-gracioso strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ico-red);
+            margin-bottom: 6px;
+        }
+
+        /* Desglose por pregunta */
+        .item-revision {
+            border-left-width: 7px;
+        }
+
+        .item-revision.es-correcta {
+            border-left-color: #15803d;
+        }
+
+        .item-revision.es-incorrecta {
+            border-left-color: var(--ico-red);
+        }
+
+        .estado-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            margin-bottom: 8px;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-ok {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #15803d;
+        }
+
+        .badge-err {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid var(--ico-red);
+        }
+
+        .detalle-respuesta {
+            margin: 6px 0;
+            font-size: 0.96rem;
+            color: #1e293b;
+        }
+
+        .acciones-finales {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .galeria-vangogh-trivia {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+
+            .sello-ico img {
+                height: 54px;
+            }
+
+            .grid-metricas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Variación de pinturas de Vincent van Gogh al fondo -->
+    <div class="galeria-vangogh-trivia" aria-hidden="true">
+        <img class="obra-vangogh" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="">
+        <img class="obra-vangogh" src="cafe por la noche.jpg" alt="">
+        <img class="obra-vangogh" src="girasoles.jpg" alt="">
+        <img class="obra-vangogh" src="cuqarto de van goh.jpg" alt="">
+        <img class="obra-vangogh" src="capmpo.jpg" alt="">
+        <img class="obra-vangogh" src="lirios.jpg" alt="">
+    </div>
+    <div class="velo-galería-trivia" aria-hidden="true"></div>
+
+    <div class="cabecera-logo-ico">
+        <div class="sello-ico">
+            <img src="ico.jpg" alt="Logotipo ICO">
+            <div class="sello-ico-texto">
+                Evaluación ICO
+                <span>Taller de Diseño Gráfico</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Resultados de la Evaluación</h1>
+        <p>Diagnóstico automático de reactivos técnicos (50–75).</p>
+    </header>
+
+    <main class="contenedor-form">
+
+        <!-- Caja principal con resumen de calificación -->
+        <fieldset class="caja-artistica">
+            <legend>Boleta de Resultados</legend>
+
+            <div class="nombre-alumno-destacado" id="alumno-nombre">
+                Alumno: Sin nombre registrado
+            </div>
+
+            <div class="grid-metricas">
+                <div class="tarjeta-metrica correctas">
+                    <span class="metrica-numero" id="total-correctas">0</span>
+                    <span class="metrica-etiqueta">Correctas</span>
+                </div>
+                <div class="tarjeta-metrica incorrectas">
+                    <span class="metrica-numero" id="total-incorrectas">0</span>
+                    <span class="metrica-etiqueta">Incorrectas</span>
+                </div>
+                <div class="tarjeta-metrica promedio">
+                    <span class="metrica-numero" id="calificacion-final">0.0</span>
+                    <span class="metrica-etiqueta">Promedio (0–10)</span>
+                </div>
+            </div>
+
+            <div class="caja-mensaje-gracioso" id="mensaje-rango">
+                <strong>Veredicto del Taller:</strong>
+                Calculando tu nivel de dominio gráfico...
+            </div>
+        </fieldset>
+
+        <div class="separador-seccion-arte">
+            <h2>Revisión Detallada por Reactivo</h2>
+            <p>Compara tus elecciones contra la clave oficial del taller.</p>
+        </div>
+
+        <!-- Contenedor dinámico para el desglose -->
+        <div id="desglose-preguntas"></div>
+
+        <div class="acciones-finales">
+            <a href="trivia.html" class="btn">Volver a intentar la evaluación</a>
+            <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+        </div>
+    </main>
+
+    <script>
+        // Banco de preguntas, claves correctas y textos completos (Reactivos 50 al 75)
+        const bancoPreguntas = [
+            {
+                id: "p50",
+                pregunta: "50. ¿Qué herramienta en Illustrator permite dividir un trazado en un punto específico?",
+                correcta: "B",
+                opciones: { A: "A) Cuchilla", B: "B) Tijeras (C)", C: "C) Lazo (Q)", D: "D) Varita mágica (Y)" }
+            },
+            {
+                id: "p51",
+                pregunta: "51. ¿Qué es un Wireframe o Maqueta en diseño digital/web?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Una estructura esquemática que define la distribución de bloques, navegación y jerarquía antes del diseño visual final",
+                    B: "B) Un filtro de color vintage",
+                    C: "C) Una fuente tipográfica",
+                    D: "D) Un tipo de escáner"
+                }
+            },
+            {
+                id: "p52",
+                pregunta: "52. ¿Qué formato de contenedor de video es ampliamente compatible para reproducción y redes sociales?",
+                correcta: "A",
+                opciones: { A: "A) .mp4 (frecuentemente con códec H.264)", B: "B) .psd", C: "C) .ttf", D: "D) .indd" }
+            },
+            {
+                id: "p53",
+                pregunta: "53. ¿Qué formato de imagen en Photoshop soporta transparencia y compresión sin pérdida para web?",
+                correcta: "A",
+                opciones: { A: "A) .png", B: "B) .jpg", C: "C) .bmp", D: "D) .raw" }
+            },
+            {
+                id: "p54",
+                pregunta: "54. ¿Cómo se insertan números de página automáticos en una página maestra de InDesign?",
+                correcta: "B",
+                opciones: {
+                    A: "A) Escribiendo el número manualmente en cada página",
+                    B: "B) Insertando el Carácter especial > Marcadores > Número de página actual",
+                    C: "C) Usando la herramienta Borrador",
+                    D: "D) Cambiando el nombre del archivo"
+                }
+            },
+            {
+                id: "p55",
+                pregunta: "55. ¿Qué panel en Illustrator gestiona múltiples áreas de trabajo (Artboards) dentro de un mismo archivo?",
+                correcta: "A",
+                opciones: { A: "A) Mesas de trabajo (Artboards)", B: "B) Caracteres", C: "C) Transformar", D: "D) Degradado" }
+            },
+            {
+                id: "p56",
+                pregunta: "56. ¿Qué es un Mockup?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Una presentación realista del diseño aplicado en un contexto o soporte (como una camiseta, taza, pantalla o bolsa)",
+                    B: "B) Un error de impresión",
+                    C: "C) Una tipografía manuscrita",
+                    D: "D) Un formato de audio comprimido"
+                }
+            },
+            {
+                id: "p57",
+                pregunta: "57. ¿Qué se debe revisar antes de exportar un video completo en Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Que los puntos de entrada y salida (In/Out) no recorten accidentalmente parte del video y que el audio no sature",
+                    B: "B) Que todas las capas estén ocultas",
+                    C: "C) Que el proyecto no tenga nombre",
+                    D: "D) Que el monitor esté apagado"
+                }
+            },
+            {
+                id: "p58",
+                pregunta: "58. ¿Qué herramienta en Photoshop permite seleccionar áreas de color similar de forma rápida?",
+                correcta: "A",
+                opciones: { A: "A) Selección rápida o Varita mágica (W)", B: "B) Recortar (C)", C: "C) Esponja (O)", D: "D) Mano (H)" }
+            },
+            {
+                id: "p59",
+                pregunta: "59. ¿Qué es una Viuda o Huérfana en tipografía editorial?",
+                correcta: "B",
+                opciones: {
+                    A: "A) Una fuente tipográfica sans-serif",
+                    B: "B) Una línea suelta o aislada de un párrafo que queda separada al inicio o final de una columna/página",
+                    C: "C) Un tipo de encuadernación",
+                    D: "D) Un perfil de color CMYK"
+                }
+            },
+            {
+                id: "p60",
+                pregunta: "60. ¿Qué modo de color en Illustrator se recomienda para un logotipo que se imprimirá en papelería y empaques?",
+                correcta: "B",
+                opciones: { A: "A) RGB", B: "B) CMYK", C: "C) Escala de grises", D: "D) Mapa de bits" }
+            },
+            {
+                id: "p61",
+                pregunta: "61. ¿Qué es la Legibilidad frente a la Lecturabilidad?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Legibilidad se refiere a qué tan fácil es distinguir cada carácter; lecturabilidad a qué tan cómodo es leer bloques de texto corridos",
+                    B: "B) Significan exactamente lo mismo",
+                    C: "C) Legibilidad solo aplica a logos",
+                    D: "D) Lecturabilidad es el brillo de la pantalla"
+                }
+            },
+            {
+                id: "p62",
+                pregunta: "62. ¿Qué es la Opacidad aplicada a un clip de video en Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "A) El grado de transparencia del clip sobre las pistas inferiores",
+                    B: "B) La nitidez de la imagen",
+                    C: "C) El tono del color",
+                    D: "D) La frecuencia de muestreo del audio"
+                }
+            },
+            {
+                id: "p63",
+                pregunta: "63. ¿Cuál es la función del panel Historial en Photoshop?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Registrar los pasos realizados para retroceder o restaurar estados anteriores",
+                    B: "B) Guardar contraseñas de Adobe",
+                    C: "C) Medir el tiempo de renderizado en 3D",
+                    D: "D) Administrar tipografías del sistema"
+                }
+            },
+            {
+                id: "p64",
+                pregunta: "64. ¿Qué comando en InDesign ajusta proporcionalmente una imagen dentro de su marco contenedor?",
+                correcta: "A",
+                opciones: { A: "A) Opciones de encaje (Fitting)", B: "B) Buscar y cambiar", C: "C) Ortografía", D: "D) Agrupar" }
+            },
+            {
+                id: "p65",
+                pregunta: "65. ¿Para qué sirve la herramienta Creador de formas (Shift + M) en Illustrator?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Para fusionar o eliminar regiones superpuestas entre vectores de forma rápida e intuitiva",
+                    B: "B) Para aplicar sombras paralelas 3D",
+                    C: "C) Para medir distancias en píxeles",
+                    D: "D) Para crear guías inteligentes"
+                }
+            },
+            {
+                id: "p66",
+                pregunta: "66. ¿Qué es el Brief en un proyecto de diseño?",
+                correcta: "A",
+                opciones: {
+                    A: "A) El documento o resumen con los objetivos, público, mensaje, requisitos y plazos proporcionado por el cliente o proyecto",
+                    B: "B) La etapa final de cobro",
+                    C: "C) Un tipo de pincel en Photoshop",
+                    D: "D) Una transición de video"
+                }
+            },
+            {
+                id: "p67",
+                pregunta: "67. ¿Qué significa Anidar (Nest) clips en Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Agrupar varios clips en una secuencia secundaria para tratarlos como un solo bloque",
+                    B: "B) Borrar los fotogramas clave",
+                    C: "C) Cambiar el idioma del programa",
+                    D: "D) Duplicar el disco duro"
+                }
+            },
+            {
+                id: "p68",
+                pregunta: "68. ¿Qué significa que una imagen esté \"pixelada\"?",
+                correcta: "B",
+                opciones: {
+                    A: "A) Que tiene demasiados colores",
+                    B: "B) Que los píxeles individuales son visibles por baja resolución o ampliación excesiva",
+                    C: "C) Que está guardada en RGB",
+                    D: "D) Que tiene guías activadas"
+                }
+            },
+            {
+                id: "p69",
+                pregunta: "69. ¿Para qué sirve la vista Previsualización (W en modo normal) en InDesign?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Para alternar entre ver guías/marcos y ver el diseño limpio como quedará impreso o publicado",
+                    B: "B) Para reproducir audio",
+                    C: "C) Para borrar el historial",
+                    D: "D) Para cambiar el idioma"
+                }
+            },
+            {
+                id: "p70",
+                pregunta: "70. ¿Qué función cumplen las Guías inteligentes (Ctrl + U / Cmd + U) en Illustrator?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Alinean y muestran referencias geométricas al mover o dibujar objetos",
+                    B: "B) Exportan automáticamente a PDF",
+                    C: "C) Aplican filtros fotográficos RAW",
+                    D: "D) Ocultan todos los textos"
+                }
+            },
+            {
+                id: "p71",
+                pregunta: "71. ¿Qué es la Tipografía?",
+                correcta: "A",
+                opciones: {
+                    A: "A) El arte y técnica de organizar y diseñar caracteres y textos para comunicar con claridad y estética",
+                    B: "B) Una fotografía tomada de noche",
+                    C: "C) Un tipo de papel reciclado",
+                    D: "D) Una escala de grises"
+                }
+            },
+            {
+                id: "p72",
+                pregunta: "72. ¿Qué es el Audio ambiente o Room tone?",
+                correcta: "A",
+                opciones: {
+                    A: "A) El sonido natural o sutil del espacio donde se grabó, útil para suavizar cortes de diálogo",
+                    B: "B) Un efecto de explosión",
+                    C: "C) Una canción con derechos de autor",
+                    D: "D) Un filtro de color"
+                }
+            },
+            {
+                id: "p73",
+                pregunta: "73. ¿Qué atajo en Photoshop invierte una selección activa?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Ctrl + Shift + I (o Cmd + Shift + I)",
+                    B: "B) Ctrl + D",
+                    C: "C) Ctrl + A",
+                    D: "D) Ctrl + C"
+                }
+            },
+            {
+                id: "p74",
+                pregunta: "74. ¿Qué significa que un vínculo esté \"modificado\" en el panel Vínculos de InDesign?",
+                correcta: "A",
+                opciones: {
+                    A: "A) Que el archivo original externo cambió después de colocarse en InDesign y conviene actualizarlo",
+                    B: "B) Que el archivo se eliminó del disco duro",
+                    C: "C) Que la imagen está en blanco y negro",
+                    D: "D) Que el documento está protegido con contraseña"
+                }
+            },
+            {
+                id: "p75",
+                pregunta: "75. ¿Qué formato vectorial en Illustrator es ideal para gráficos web escalables y ligeros?",
+                correcta: "A",
+                opciones: { A: "A) .svg", B: "B) .bmp", C: "C) .tiff", D: "D) .avi" }
+            }
+        ];
+
+        // Leer parámetros enviados por GET desde el formulario
+        const params = new URLSearchParams(window.location.search);
+        const nombreAlumno = params.get("nombre") ? params.get("nombre").trim() : "Alumno anónimo";
+        document.getElementById("alumno-nombre").textContent = `Alumno: ${nombreAlumno}`;
+
+        let correctas = 0;
+        let incorrectas = 0;
+        const contenedorDesglose = document.getElementById("desglose-preguntas");
+
+        bancoPreguntas.forEach((item) => {
+            const respuestaUsuario = params.get(item.id);
+            const esAcierto = respuestaUsuario === item.correcta;
+
+            if (esAcierto) {
+                correctas++;
+            } else {
+                incorrectas++;
+            }
+
+            const textoUsuario = respuestaUsuario && item.opciones[respuestaUsuario]
+                ? item.opciones[respuestaUsuario]
+                : "Sin responder";
+            const textoCorrecto = item.opciones[item.correcta];
+
+            const fieldset = document.createElement("fieldset");
+            fieldset.className = `caja-artistica item-revision ${esAcierto ? "es-correcta" : "es-incorrecta"}`;
+
+            fieldset.innerHTML = `
+                <legend>${item.pregunta}</legend>
+                <span class="estado-badge ${esAcierto ? "badge-ok" : "badge-err"}">
+                    ${esAcierto ? "✓ Correcta" : "✕ Incorrecta"}
+                </span>
+                <p class="detalle-respuesta"><strong>Tu elección:</strong> ${textoUsuario}</p>
+                ${!esAcierto ? `<p class="detalle-respuesta"><strong>Respuesta correcta:</strong> ${textoCorrecto}</p>` : ""}
+            `;
+
+            contenedorDesglose.appendChild(fieldset);
+        });
+
+        // Calcular promedio en escala de 0 a 10
+        const total = bancoPreguntas.length;
+        const promedio = (correctas / total) * 10;
+        const promedioRedondeado = Math.round(promedio * 10) / 10;
+
+        document.getElementById("total-correctas").textContent = correctas;
+        document.getElementById("total-incorrectas").textContent = incorrectas;
+        document.getElementById("calificacion-final").textContent = promedioRedondeado.toFixed(1);
+
+        // Mensajes graciosos según rango de calificación (1-5, 6-7, 8-9, 10)
+        const cajaMensaje = document.getElementById("mensaje-rango");
+        let tituloRango = "";
+        let textoGracioso = "";
+
+        if (promedioRedondeado < 6) {
+            // Rango 0 - 5.9 (1 - 5)
+            tituloRango = "Nivel: «Exportado en .bmp a 12 ppp» (Promedio 1 – 5)";
+            textoGracioso = "¡Tranquilo, hasta Van Gogh empezó bocetando! Pero si mandas un logo en RGB a imprenta así, el impresor te va a perseguir con una guillotina. Hora de darle Ctrl+Z al repaso y volver a intentarlo.";
+        } else if (promedioRedondeado < 8) {
+            // Rango 6.0 - 7.9 (6 - 7)
+            tituloRango = "Nivel: «Archivo_Final_v2_AHORA_SI.psd» (Promedio 6 – 7)";
+            textoGracioso = "Pasaste de panzazo técnico: el cliente aprobó el boceto, pero te pidió «hacer el logo un poquito más grande» y cambiar la tipografía a Comic Sans. Un repasito más y dominas la suite completa.";
+        } else if (promedioRedondeado < 10) {
+            // Rango 8.0 - 9.9 (8 - 9)
+            tituloRango = "Nivel: «Vectorizado a la primera sin nodos extra» (Promedio 8 – 9)";
+            textoGracioso = "¡Casi perfección editorial! Tienes buen ojo, respetas los márgenes y sabes que InDesign no muerde. Solo te faltó un pelito de kerning para alcanzar la gloria absoluta.";
+        } else {
+            // Promedio 10
+            tituloRango = "Nivel: «Director de Arte Supremo / Dios del CMYK» (Promedio 10)";
+            textoGracioso = "¡10 cerrado! Tienes más precisión que las Guías Inteligentes de Illustrator. Adobe debería pagarte regalías a ti y el mismísimo Van Gogh aprobaría tu paleta de colores.";
+        }
+
+        cajaMensaje.innerHTML = `<strong>${tituloRango}</strong>${textoGracioso}`;
+    </script>
+</body>
+</html>

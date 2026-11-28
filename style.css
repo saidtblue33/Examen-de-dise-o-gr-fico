@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+    /* Tipografías editoriales de diseño gráfico */
+    --font-display: 'Syne', sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    /* Paleta ICO + pigmentos de Vincent van Gogh */
+    --bg-void: #0a1733;          /* Azul ultramar / noche estrellada profundo */
+    --bg-panel: #f6f1e4;         /* Papel de lámina de examen / lienzo crudo */
+    --bg-card: #fffdf7;          /* Cartulina de estudio cálida */
+    --bg-input: #eef3fb;         /* Campo de respuesta en azul pálido */
+
+    /* Colores emblemáticos ICO */
+    --ico-navy: #0c2454;         /* Azul marino ICO */
+    --ico-blue: #16448a;         /* Azul medio del águila y letras ICO */
+    --ico-red: #b91c2c;          /* Rojo carmesí del disco / contorno ICO */
+    --ico-white: #f8fafc;        /* Blanco de alto contraste */
+
+    /* Acentos Van Gogh (Cadmio, Girasol, Cobalto, Verde Viridian) */
+    --vg-yellow: #eab308;        /* Amarillo cadmio / girasol */
+    --vg-ochre: #d97706;         /* Ocre dorado */
+    --vg-cobalt: #1d4ed8;        /* Azul cobalto */
+    --vg-green: #15803d;         /* Verde esmeralda / viridian */
+
+    --border-dim: #1e3a6e;
+    --border-neon: var(--vg-yellow);
+    --accent-cyan: var(--ico-blue);
+    --accent-green: var(--vg-green);
+    --accent-red: var(--ico-red);
+    --accent-yellow: var(--vg-yellow);
+    --accent-purple: var(--ico-navy);
+
+    --text-main: #0f1c38;
+    --text-muted: #4b5d7a;
+    --text-soft: #273859;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 28px 18px 56px;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    /* Pinceladas rítmicas inspiradas en el cielo nocturno y campos de Van Gogh */
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(234, 179, 8, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(185, 28, 44, 0.20) 0%, transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(29, 78, 216, 0.35) 0%, transparent 45%),
+        repeating-linear-gradient(
+            -18deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 3px,
+            transparent 3px,
+            transparent 11px
+        );
+    background-attachment: fixed;
+}
+
+/* Encabezado tipo lámina de examen / cartel de galería ICO */
+header {
+    position: relative;
+    text-align: center;
+    max-width: 920px;
+    margin: 0 auto 38px auto;
+    padding: 28px 24px 26px;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--ico-navy);
+    border-top: 6px solid var(--ico-red);
+    box-shadow:
+        0 0 0 4px var(--vg-yellow),
+        10px 10px 0px rgba(5, 11, 26, 0.75);
+    overflow: hidden;
+}
+
+/* Franja decorativa tipo regla/margen de examen de diseño */
+header::after {
+    content: "EXAMEN DE DISEÑO GRÁFICO // ICO";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ico-red);
+    opacity: 0.85;
+}
+
+header h1 {
+    font-family: var(--font-display);
+    color: var(--ico-navy);
+    font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px rgba(234, 179, 8, 0.65);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--ico-blue);
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+}
+
+/* Cuadrícula para el menú principal */
+.grid-encuestas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    position: relative;
+    background-color: var(--bg-card);
+    border: 2px solid var(--ico-navy);
+    border-left: 6px solid var(--ico-blue);
+    padding: 24px;
+    box-shadow: 7px 7px 0px rgba(5, 11, 26, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta:nth-child(even) {
+    border-left-color: var(--ico-red);
+}
+
+.tarjeta:hover {
+    transform: translate(-4px, -4px);
+    border-color: var(--ico-navy);
+    border-left-color: var(--vg-yellow);
+    box-shadow:
+        0 0 0 2px var(--vg-yellow),
+        11px 11px 0px rgba(5, 11, 26, 0.85);
+}
+
+.tarjeta h2 {
+    font-family: var(--font-display);
+    color: var(--ico-navy);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: var(--text-soft);
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+}
+
+.tiempo {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    background-color: var(--vg-yellow);
+    color: var(--ico-navy);
+    border: 1.5px solid var(--ico-navy);
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    width: fit-content;
+    box-shadow: 2px 2px 0px var(--ico-red);
+}
+
+/* Contenedor de formularios / pliego de evaluación */
+.contenedor-form {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: var(--bg-panel);
+    padding: 32px 28px;
+    border: 2px solid var(--ico-navy);
+    box-shadow:
+        inset 0 0 0 1px rgba(12, 36, 84, 0.18),
+        10px 10px 0px rgba(5, 11, 26, 0.75);
+}
+
+fieldset {
+    border: 1.5px solid rgba(12, 36, 84, 0.35);
+    background-color: var(--bg-card);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+fieldset:focus-within {
+    border-color: var(--ico-red);
+    box-shadow: 4px 4px 0px rgba(234, 179, 8, 0.75);
+}
+
+legend {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--ico-white);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    background-color: var(--ico-navy);
+    border: 1.5px solid var(--ico-navy);
+    padding: 5px 14px;
+    box-shadow: 3px 3px 0px var(--ico-red);
+}
+
+label {
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px 14px;
+    background-color: var(--bg-input);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    font-size: 0.98rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.opcion:hover {
+    border-color: var(--ico-blue);
+    background-color: #e2ecfb;
+    transform: translateX(3px);
+}
+
+.opcion input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--ico-red);
+    cursor: pointer;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border: 1.5px solid var(--border-dim);
+    background-color: var(--bg-input);
+    color: var(--ico-navy);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    background-color: #ffffff;
+    border-color: var(--ico-red);
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.45);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Botones de acción principales */
+.btn {
+    display: inline-block;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: var(--ico-red);
+    color: var(--ico-white);
+    padding: 15px 22px;
+    border: 2px solid var(--ico-navy);
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 5px 5px 0px var(--ico-navy);
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    background-color: var(--ico-navy);
+    color: var(--vg-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--ico-red);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--ico-navy);
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 22px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ico-white);
+    background-color: var(--ico-blue);
+    text-decoration: none;
+    padding: 9px 14px;
+    border: 1.5px solid var(--vg-yellow);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-volver:hover {
+    background-color: var(--vg-yellow);
+    color: var(--ico-navy);
+}
+
+/* Estilos para pantalla de resultados (Gracias.html) */
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.tarjeta-metrica {
+    background-color: var(--bg-card);
+    border: 2px solid var(--ico-navy);
+    border-top: 4px solid var(--ico-blue);
+    padding: 16px;
+    text-align: center;
+    box-shadow: 4px 4px 0px rgba(5, 11, 26, 0.55);
+}
+
+.metrica-titulo {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.metrica-valor {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.valor-promedio { color: var(--ico-blue); }
+.valor-correctas { color: var(--accent-green); }
+.valor-incorrectas { color: var(--accent-red); }
+
+.tarjeta-grafico {
+    background-color: var(--bg-card);
+    border: 2px solid var(--ico-navy);
+    padding: 22px;
+    margin-bottom: 28px;
+    text-align: left;
+    box-shadow: 6px 6px 0px rgba(5, 11, 26, 0.6);
+}
+
+.grafico-titulo {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ico-navy);
+}
+
+.grafico-subtitulo {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.cuadro-pregunta {
+    position: relative;
+    background-color: var(--bg-card);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    border: 2px solid var(--ico-navy);
+    box-shadow: 5px 5px 0px rgba(5, 11, 26, 0.55);
+    text-align: left;
+}
+
+.badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 5px 11px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    border: 1.5px solid var(--ico-navy);
+    box-shadow: 2px 2px 0px var(--ico-navy);
+}
+
+.badge-correcto {
+    background-color: var(--accent-green);
+}
+
+.badge-incorrecto {
+    background-color: var(--accent-red);
+}
+
+.pregunta-titulo {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-right: 110px;
+    color: var(--ico-navy);
+}
+
+.respuesta-info {
+    font-size: 0.98rem;
+    margin: 4px 0;
+    color: var(--text-soft);
+}
+
+.resaltado {
+    color: var(--ico-blue);
+    font-weight: 700;
+}

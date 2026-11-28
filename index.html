@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Diseño Gráfico — Exámenes ICO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fondo de galería de Vincent van Gogh ligado a composición, luz y color */
+        .galeria-vangogh-fondo {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .lienzo-vangogh {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.85) contrast(1.08) brightness(0.45);
+        }
+
+        /* Velo con pinceladas y tono ultramar para mantener legible el pliego */
+        .velo-taller {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(13, 76, 212, 0.651) 0%, rgba(10, 23, 51, 0.84) 100%),
+                repeating-linear-gradient(
+                    -18deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 3px,
+                    transparent 3px,
+                    transparent 11px
+                );
+        }
+
+        /* Barra superior del logo ICO */
+        .barra-logo-ico {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 920px;
+            margin: 0 auto 18px auto;
+        }
+
+        .marco-logo-ico {
+            background-color: var(--bg-panel);
+            border: 2px solid var(--ico-navy);
+            border-bottom: 5px solid var(--ico-red);
+            padding: 10px 24px;
+            box-shadow:
+                0 0 0 3px var(--vg-yellow),
+                7px 7px 0px rgba(5, 11, 26, 0.8);
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .marco-logo-ico img {
+            height: 76px;
+            width: auto;
+            display: block;
+        }
+
+        .etiqueta-sello-ico {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ico-navy);
+            text-align: left;
+            line-height: 1.25;
+        }
+
+        .etiqueta-sello-ico span {
+            display: block;
+            color: var(--ico-red);
+            font-size: 0.7rem;
+        }
+
+        .nota-referencia-vg {
+            max-width: 1040px;
+            margin: 28px auto 0 auto;
+            padding: 12px 18px;
+            background-color: rgba(246, 241, 228, 0.92);
+            border-left: 5px solid var(--vg-yellow);
+            color: var(--ico-navy);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 720px) {
+            .galeria-vangogh-fondo {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(3, 1fr);
+            }
+
+            .marco-logo-ico img {
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de obras de Vincent van Gogh vinculadas a composición, color y ritmo visual -->
+    <div class="galeria-vangogh-fondo" aria-hidden="true">
+        <img
+            class="lienzo-vangogh"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+            alt=""
+        >
+        <img
+            class="lienzo-vangogh"
+            src="cafe por la noche.jpg"
+            alt=""
+        >
+        <img
+            class="lienzo-vangogh"
+            src="girasoles.jpg"
+            alt=""
+        >
+    </div>
+    <div class="velo-taller" aria-hidden="true"></div>
+
+    <!-- Logo de ICO en la parte superior -->
+    <div class="barra-logo-ico">
+        <div class="marco-logo-ico">
+            <img src="ico.jpg" alt="Logotipo oficial de ICO">
+            <div class="etiqueta-sello-ico">
+                Departamento ICO
+                <span>Control de Criterio Visual</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Prueba de Diseño Gráfico</h1>
+        <p>Elige tu evaluación: cada prueba pondrá a prueba tu criterio técnico, tu ojo y tu precisión sin concesiones.</p>
+    </header>
+
+    <main class="grid-encuestas">
+
+        <!-- Tarjeta 1: Test 1 (trivia.html) -->
+        <div class="tarjeta">
+            <div>
+                <span class="tiempo">⏱️ Test 1 · Sin margen de error</span>
+                <h2>Test 1</h2>
+                <p>Enfréntate a la primera ronda de reactivos y demuestra si dominas las herramientas, formatos y criterios del oficio.</p>
+            </div>
+            <a href="trivia.html" class="btn">Iniciar Test 1 🖌️</a>
+        </div>
+
+        <!-- Tarjeta 2: Test 2 -->
+        <div class="tarjeta">
+            <div>
+                <span class="tiempo">⏱️ Test 2 · Rigor técnico</span>
+                <h2>Test 2</h2>
+                <p>Pon a prueba tu precisión en identidad visual, color, composición, tipografía y flujo de producción profesional.</p>
+            </div>
+            <a href="test 2.html" class="btn">Iniciar Test 2 ✒️</a>
+        </div>
+
+    </main>
+
+
+</body>
+</html>

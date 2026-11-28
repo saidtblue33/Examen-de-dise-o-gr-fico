@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Test 2 — Evaluación de Diseño Gráfico ICO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estética de taller y pliego de evaluación (base de respuestas test 1.html) */
+        .fondo-taller-vg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.2), transparent 34%),
+                radial-gradient(circle at 85% 22%, rgba(185, 28, 44, 0.2), transparent 36%),
+                radial-gradient(circle at 50% 88%, rgba(29, 78, 216, 0.32), transparent 48%),
+                repeating-linear-gradient(
+                    -18deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 3px,
+                    transparent 3px,
+                    transparent 11px
+                );
+        }
+
+        .cabecera-logo-ico {
+            display: flex;
+            justify-content: center;
+            max-width: 780px;
+            margin: 0 auto 18px auto;
+        }
+
+        .sello-ico {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--bg-panel);
+            border: 2px solid var(--ico-navy);
+            border-bottom: 5px solid var(--ico-red);
+            padding: 10px 22px;
+            box-shadow:
+                0 0 0 3px var(--vg-yellow),
+                7px 7px 0px rgba(5, 11, 26, 0.8);
+        }
+
+        .sello-ico img {
+            height: 64px;
+            width: auto;
+            display: block;
+        }
+
+        .sello-ico-texto {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ico-navy);
+            line-height: 1.3;
+        }
+
+        .sello-ico-texto span {
+            display: block;
+            color: var(--ico-red);
+            font-size: 0.68rem;
+        }
+
+        .subtitulo-evaluado {
+            margin-top: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--ico-navy);
+            font-weight: 700;
+        }
+
+        /* Caja de mensaje gracioso según el promedio en escala 1–10 */
+        .caja-mensaje-gracioso {
+            background-color: var(--bg-card);
+            border: 2px solid var(--ico-navy);
+            border-left: 7px solid var(--vg-yellow);
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            box-shadow: 6px 6px 0px rgba(5, 11, 26, 0.55);
+        }
+
+        .mensaje-rango-tag {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: var(--ico-navy);
+            color: var(--vg-yellow);
+            padding: 4px 10px;
+            margin-bottom: 8px;
+        }
+
+        .mensaje-gracioso-titulo {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ico-navy);
+            margin-bottom: 6px;
+        }
+
+        .mensaje-gracioso-texto {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            line-height: 1.45;
+        }
+
+        .cuadro-pregunta {
+            border-left: 7px solid var(--ico-blue);
+        }
+
+        .cuadro-pregunta:nth-of-type(3n+2) {
+            border-left-color: var(--ico-red);
+        }
+
+        .cuadro-pregunta:nth-of-type(3n) {
+            border-left-color: var(--vg-ochre);
+        }
+
+        .acciones-pie {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+        }
+
+        .acciones-pie .btn-volver {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fondo-taller-vg" aria-hidden="true"></div>
+
+    <div class="cabecera-logo-ico">
+        <div class="sello-ico">
+            <img src="ico.jpg" alt="Logotipo ICO">
+            <div class="sello-ico-texto">
+                Dictamen ICO
+                <span>Revisión de Test 2</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Resultados — Test 2 de Diseño Gráfico</h1>
+        <p>Revisión de respuestas (76–100) comparadas con la clave oficial de evaluación.</p>
+        <div id="datosEvaluado" class="subtitulo-evaluado">Evaluado: Participante</div>
+    </header>
+
+    <main class="contenedor-form">
+
+        <section class="resumen-grid" aria-label="Resumen de calificación">
+            <div class="tarjeta-metrica">
+                <div class="metrica-titulo">Calificación / Promedio</div>
+                <div id="valorPromedio" class="metrica-valor valor-promedio">0% (0/10)</div>
+            </div>
+            <div class="tarjeta-metrica">
+                <div class="metrica-titulo">Respuestas Correctas</div>
+                <div id="valorCorrectas" class="metrica-valor valor-correctas">0 / 25</div>
+            </div>
+            <div class="tarjeta-metrica">
+                <div class="metrica-titulo">Respuestas Incorrectas</div>
+                <div id="valorIncorrectas" class="metrica-valor valor-incorrectas">0 / 25</div>
+            </div>
+        </section>
+
+        <!-- Mensaje gracioso condicionado por el promedio (1-5, 6-7, 8-9, 10) -->
+        <section id="cajaMensajeGracioso" class="caja-mensaje-gracioso" aria-live="polite">
+            <span id="etiquetaRango" class="mensaje-rango-tag">Escala 0–10</span>
+            <div id="tituloGracioso" class="mensaje-gracioso-titulo">Veredicto del taller</div>
+            <p id="textoGracioso" class="mensaje-gracioso-texto">Evaluando tus pinceladas...</p>
+        </section>
+
+        <section id="contenedorResultados" aria-label="Detalle por pregunta"></section>
+
+        <div class="acciones-pie">
+            <a href="test 2.html" class="btn-volver">↻ Reintentar Test 2</a>
+            <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+        </div>
+    </main>
+
+    <script>
+        const PREGUNTAS_TEST_2 = [
+            {
+                numero: 76,
+                campo: "p76",
+                pregunta: "¿Qué es una Identidad visual o Identidad de marca?",
+                correcta: "A",
+                opciones: {
+                    A: "El conjunto de elementos visuales (logotipo, colores, tipografía, estilo gráfico) que representan a una marca",
+                    B: "Únicamente el nombre legal de la empresa",
+                    C: "Una factura fiscal",
+                    D: "El precio de un producto"
+                }
+            },
+            {
+                numero: 77,
+                campo: "p77",
+                pregunta: "¿Qué atajo suele reproducir o pausar la reproducción en el monitor de Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "Barra espaciadora",
+                    B: "Ctrl + Q",
+                    C: "F1",
+                    D: "Alt + F4"
+                }
+            },
+            {
+                numero: 78,
+                campo: "p78",
+                pregunta: "¿Qué comando en Photoshop deselecciona una selección activa?",
+                correcta: "A",
+                opciones: {
+                    A: "Ctrl + D (o Cmd + D)",
+                    B: "Ctrl + Z",
+                    C: "Ctrl + S",
+                    D: "Ctrl + E"
+                }
+            },
+            {
+                numero: 79,
+                campo: "p79",
+                pregunta: "¿Qué tipo de publicación es especialmente idónea para InDesign?",
+                correcta: "A",
+                opciones: {
+                    A: "Una revista, libro, catálogo o dossier multipágina",
+                    B: "Un clip de video de 60 fps",
+                    C: "Una mezcla de música en WAV",
+                    D: "Un modelo 3D interactivo"
+                }
+            },
+            {
+                numero: 80,
+                campo: "p80",
+                pregunta: "¿Qué herramienta de texto en Illustrator permite escribir a lo largo de un trazado o forma?",
+                correcta: "B",
+                opciones: {
+                    A: "Texto de área",
+                    B: "Texto en trazado",
+                    C: "Texto vertical",
+                    D: "Retoque de texto"
+                }
+            },
+            {
+                numero: 81,
+                campo: "p81",
+                pregunta: "¿Qué es la Teoría del color en diseño?",
+                correcta: "A",
+                opciones: {
+                    A: "El estudio de cómo se perciben, combinan y armonizan los colores y qué sensaciones transmiten",
+                    B: "La medición del peso del papel",
+                    C: "Una regla de ortografía",
+                    D: "Un formato de compresión de video"
+                }
+            },
+            {
+                numero: 82,
+                campo: "p82",
+                pregunta: "¿Qué es la Línea de tiempo (Timeline) en Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "El espacio donde se organizan, recortan y sincronizan clips de video, audio y gráficos en secuencia",
+                    B: "El panel para ajustar curvas de color en fotos",
+                    C: "El menú de exportación de fuentes",
+                    D: "El visor de archivos RAW"
+                }
+            },
+            {
+                numero: 83,
+                campo: "p83",
+                pregunta: "¿Para qué se usa la herramienta Recortar (C) en Photoshop?",
+                correcta: "A",
+                opciones: {
+                    A: "Para ajustar el encuadre, enderezar el horizonte o ampliar el lienzo",
+                    B: "Para corregir ojos rojos únicamente",
+                    C: "Para crear trazados vectoriales",
+                    D: "Para aplicar degradados radiales"
+                }
+            },
+            {
+                numero: 84,
+                campo: "p84",
+                pregunta: "¿Cuál es la extensión nativa de un documento de Adobe InDesign?",
+                correcta: "A",
+                opciones: {
+                    A: ".indd",
+                    B: ".psd",
+                    C: ".ai",
+                    D: ".mogrt"
+                }
+            },
+            {
+                numero: 85,
+                campo: "p85",
+                pregunta: "¿Qué atajo en Illustrator agrupa los objetos seleccionados?",
+                correcta: "A",
+                opciones: {
+                    A: "Ctrl + G (o Cmd + G)",
+                    B: "Ctrl + L",
+                    C: "Ctrl + H",
+                    D: "Ctrl + J"
+                }
+            },
+            {
+                numero: 86,
+                campo: "p86",
+                pregunta: "¿Qué es la Alineación y por qué es importante en diseño?",
+                correcta: "A",
+                opciones: {
+                    A: "La ordenación visual de elementos respecto a ejes o guías comunes para generar orden y conexión",
+                    B: "Un filtro de desenfoque",
+                    C: "Una medida de resolución en píxeles",
+                    D: "Un tipo de impresión en relieve"
+                }
+            },
+            {
+                numero: 87,
+                campo: "p87",
+                pregunta: "¿Qué hace la herramienta Selección (V) en la línea de tiempo de Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "Selecciona, mueve y permite recortar bordes de clips",
+                    B: "Aplica corrección de color automática",
+                    C: "Exporta el video",
+                    D: "Crea subtítulos automáticos"
+                }
+            },
+            {
+                numero: 88,
+                campo: "p88",
+                pregunta: "¿Qué modo de color en Photoshop es el estándar para pantallas, monitores y redes sociales?",
+                correcta: "A",
+                opciones: {
+                    A: "RGB",
+                    B: "CMYK",
+                    C: "Duotono",
+                    D: "Mapa de bits"
+                }
+            },
+            {
+                numero: 89,
+                campo: "p89",
+                pregunta: "¿Para qué está diseñado principalmente Adobe InDesign?",
+                correcta: "B",
+                opciones: {
+                    A: "Edición fotográfica avanzada",
+                    B: "Maquetación y diseño editorial (revistas, libros, catálogos, folletos)",
+                    C: "Montaje de video y audio multipista",
+                    D: "Modelado arquitectónico 3D"
+                }
+            },
+            {
+                numero: 90,
+                campo: "p90",
+                pregunta: "¿Qué comando en Illustrator une dos puntos de ancla abiertos cercanos para cerrar un trazado?",
+                correcta: "A",
+                opciones: {
+                    A: "Unir (Ctrl + J / Cmd + J)",
+                    B: "Desagrupar (Ctrl + Shift + G)",
+                    C: "Aislar",
+                    D: "Invertir"
+                }
+            },
+            {
+                numero: 91,
+                campo: "p91",
+                pregunta: "¿Qué es la Repetición o Ritmo visual?",
+                correcta: "A",
+                opciones: {
+                    A: "Reutilizar elementos, colores, formas o estructuras para crear coherencia y unidad en el diseño",
+                    B: "Borrar un elemento repetido",
+                    C: "Cambiar la tipografía en cada palabra",
+                    D: "Girar todo 90 grados"
+                }
+            },
+            {
+                numero: 92,
+                campo: "p92",
+                pregunta: "¿Qué es un Corte limpio (Cut) frente a una Transición (como una disolvencia cruzada) en video?",
+                correcta: "A",
+                opciones: {
+                    A: "El corte cambia de un plano a otro de forma directa; la transición mezcla o enlaza ambos planos gradualmente",
+                    B: "La transición borra el audio",
+                    C: "El corte cambia la resolución a 4K",
+                    D: "No hay diferencia"
+                }
+            },
+            {
+                numero: 93,
+                campo: "p93",
+                pregunta: "¿Qué ocurre en Photoshop al acoplar capas (Flatten Image)?",
+                correcta: "A",
+                opciones: {
+                    A: "Se combinan todas las capas visibles en una sola capa de fondo, perdiendo la edición por capas separadas",
+                    B: "Se crean más mesas de trabajo",
+                    C: "Se aumenta la resolución a 1200 ppi",
+                    D: "Se traduce el documento"
+                }
+            },
+            {
+                numero: 94,
+                campo: "p94",
+                pregunta: "¿Qué son las Columnas y Márgenes en la configuración de página de InDesign?",
+                correcta: "A",
+                opciones: {
+                    A: "Guías estructurales que organizan el ritmo y la alineación del contenido editorial",
+                    B: "Efectos de sombra para títulos",
+                    C: "Formatos de audio",
+                    D: "Capas de video"
+                }
+            },
+            {
+                numero: 95,
+                campo: "p95",
+                pregunta: "¿Qué tipo de degradado en Illustrator permite colocar puntos de color libres dentro de una forma?",
+                correcta: "C",
+                opciones: {
+                    A: "Degradado lineal",
+                    B: "Degradado radial",
+                    C: "Degradado de forma libre (Freeform Gradient)",
+                    D: "Degradado de mapa de bits"
+                }
+            },
+            {
+                numero: 96,
+                campo: "p96",
+                pregunta: "¿Por qué debe evitarse usar demasiadas tipografías distintas sin criterio en una misma pieza?",
+                correcta: "A",
+                opciones: {
+                    A: "Porque genera ruido visual, resta coherencia y dificulta la lectura",
+                    B: "Porque el navegador bloquea el diseño",
+                    C: "Porque aumenta el tamaño de la hoja",
+                    D: "Porque impide usar mayúsculas"
+                }
+            },
+            {
+                numero: 97,
+                campo: "p97",
+                pregunta: "¿Qué hace desactivar/ocultar una pista de video (Toggle Track Output / ojo) en Premiere Pro?",
+                correcta: "A",
+                opciones: {
+                    A: "Oculta temporalmente esa capa visual en el monitor de programa sin borrarla",
+                    B: "Elimina el archivo del disco duro",
+                    C: "Reduce el volumen al 0%",
+                    D: "Cambia la velocidad al doble"
+                }
+            },
+            {
+                numero: 98,
+                campo: "p98",
+                pregunta: "¿Qué unidad mide la densidad de píxeles en una imagen o impresión?",
+                correcta: "B",
+                opciones: {
+                    A: "Kbps",
+                    B: "PPI / PPP (píxeles por pulgada)",
+                    C: "Hz",
+                    D: "Pt"
+                }
+            },
+            {
+                numero: 99,
+                campo: "p99",
+                pregunta: "¿Qué herramienta en InDesign crea marcos para colocar imágenes o gráficos?",
+                correcta: "A",
+                opciones: {
+                    A: "Marco rectangular (F) / herramientas de marco",
+                    B: "Cuentagotas (I)",
+                    C: "Lazo",
+                    D: "Zoom"
+                }
+            },
+            {
+                numero: 100,
+                campo: "p100",
+                pregunta: "¿Qué sucede en Illustrator si escalas una imagen de mapa de bits colocada a un tamaño muy grande?",
+                correcta: "B",
+                opciones: {
+                    A: "Se vuelve más nítida automáticamente",
+                    B: "Puede pixelarse o perder nitidez según su resolución original",
+                    C: "Se convierte en vector de inmediato",
+                    D: "Cambia a modo CMYK sin aviso"
+                }
+            }
+        ];
+
+        function escaparHTML(texto) {
+            const div = document.createElement("div");
+            div.textContent = texto ?? "";
+            return div.innerHTML;
+        }
+
+        function obtenerMensajePorEscala(calificacion10) {
+            if (calificacion10 === 10) {
+                return {
+                    tag: "Calificación: 10 / 10",
+                    titulo: "¡Modo perfeccionista activado: ni un solo píxel fuera de lugar!",
+                    texto: "Te sabes los atajos de memoria, no confundes RGB con CMYK y el diseño te salió limpio a la primera. Hoy sí mereces café sin derrames sobre el teclado.",
+                    borde: "#15803d"
+                };
+            }
+            if (calificacion10 >= 8) {
+                return {
+                    tag: `Calificación: ${calificacion10} / 10`,
+                    titulo: "¡Nada mal! Ya no le tienes miedo a las capas ni a las guías.",
+                    texto: "Buen pulso y criterio sólido: sobreviviste al examen sin que se te trabara el cerebro. Ya casi puedes decir 'es un tema de composición' con cara seria.",
+                    borde: "#16448a"
+                };
+            }
+            if (calificacion10 >= 6) {
+                return {
+                    tag: `Calificación: ${calificacion10} / 10`,
+                    titulo: "Pasaste raspando, pero al menos no guardaste todo en un solo JPG.",
+                    texto: "Tienes las bases, aunque un par de preguntas te hicieron dudar más que el cliente pidiendo 'cambios chiquitos'. Repasa un poco y subes fácil.",
+                    borde: "#d97706"
+                };
+            }
+            return {
+                tag: `Calificación: ${calificacion10} / 10`,
+                titulo: "¡Auxilio, se perdió la selección y no hay Ctrl + Z en el examen!",
+                texto: "Hoy los vectores anduvieron rebeldes y el lienzo cobró vida propia. No pasa nada: respira, échale otro ojo a las respuestas y vuelve a intentarlo.",
+                borde: "#b91c2c"
+            };
+        }
+
+        (function evaluarTest2() {
+            const params = new URLSearchParams(window.location.search);
+            const nombreRaw = (params.get("nombre") || "").trim();
+            document.getElementById("datosEvaluado").textContent =
+                nombreRaw ? `Evaluado: ${nombreRaw}` : "Evaluado: Participante sin nombre registrado";
+
+            let correctas = 0;
+            let incorrectas = 0;
+            const total = PREGUNTAS_TEST_2.length;
+            const contenedor = document.getElementById("contenedorResultados");
+            const fragmento = document.createDocumentFragment();
+
+            PREGUNTAS_TEST_2.forEach((item) => {
+                const respuestaUsuario = (params.get(item.campo) || "").trim().toUpperCase();
+                const esCorrecta = respuestaUsuario === item.correcta;
+
+                if (esCorrecta) {
+                    correctas++;
+                } else {
+                    incorrectas++;
+                }
+
+                const textoUsuario = respuestaUsuario
+                    ? `${respuestaUsuario}) ${item.opciones[respuestaUsuario] || "Opción no reconocida"}`
+                    : "Sin responder";
+                const textoCorrecta = `${item.correcta}) ${item.opciones[item.correcta]}`;
+
+                const article = document.createElement("article");
+                article.className = "cuadro-pregunta";
+                article.innerHTML = `
+                    <span class="badge ${esCorrecta ? "badge-correcto" : "badge-incorrecto"}">
+                        ${esCorrecta ? "Correcta" : "Incorrecta"}
+                    </span>
+                    <div class="pregunta-titulo">${item.numero}. ${escaparHTML(item.pregunta)}</div>
+                    <p class="respuesta-info">Tu respuesta: <span class="resaltado">${escaparHTML(textoUsuario)}</span></p>
+                    <p class="respuesta-info">Respuesta correcta: <span class="resaltado">${escaparHTML(textoCorrecta)}</span></p>
+                `;
+                fragmento.appendChild(article);
+            });
+
+            contenedor.appendChild(fragmento);
+
+            const promedioPct = Math.round((correctas / total) * 100);
+            const calificacion10 = Math.round((correctas / total) * 10);
+
+            document.getElementById("valorPromedio").textContent = `${promedioPct}% (${calificacion10}/10)`;
+            document.getElementById("valorCorrectas").textContent = `${correctas} / ${total}`;
+            document.getElementById("valorIncorrectas").textContent = `${incorrectas} / ${total}`;
+
+            const dictamen = obtenerMensajePorEscala(calificacion10);
+            const caja = document.getElementById("cajaMensajeGracioso");
+            caja.style.borderLeftColor = dictamen.borde;
+            document.getElementById("etiquetaRango").textContent = dictamen.tag;
+            document.getElementById("tituloGracioso").textContent = dictamen.titulo;
+            document.getElementById("textoGracioso").textContent = dictamen.texto;
+        })();
+    </script>
+</body>
+</html>

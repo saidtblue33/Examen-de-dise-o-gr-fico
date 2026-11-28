@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Diseño Gráfico — Exámenes ICO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fondo de galería de Vincent van Gogh variando obras y tonos */
+        .galeria-vangogh-trivia {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .obra-vangogh {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.88) contrast(1.06) brightness(0.42);
+        }
+
+        .velo-galería-trivia {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.16), transparent 36%),
+                radial-gradient(circle at 80% 75%, rgba(185, 28, 44, 0.18), transparent 40%),
+                linear-gradient(180deg, rgba(10, 23, 51, 0.75) 0%, rgba(10, 23, 51, 0.88) 100%);
+        }
+
+        /* Encabezado superior con logo ICO */
+        .cabecera-logo-ico {
+            display: flex;
+            justify-content: center;
+            max-width: 780px;
+            margin: 0 auto 18px auto;
+        }
+
+        .sello-ico {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--bg-panel);
+            border: 2px solid var(--ico-navy);
+            border-bottom: 5px solid var(--ico-red);
+            padding: 10px 22px;
+            box-shadow:
+                0 0 0 3px var(--vg-yellow),
+                7px 7px 0px rgba(5, 11, 26, 0.8);
+        }
+
+        .sello-ico img {
+            height: 68px;
+            width: auto;
+            display: block;
+        }
+
+        .sello-ico-texto {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ico-navy);
+            line-height: 1.3;
+        }
+
+        .sello-ico-texto span {
+            display: block;
+            color: var(--ico-red);
+            font-size: 0.68rem;
+        }
+
+        /* Cajas artísticas de preguntas inspiradas en pinceladas y marcos de Van Gogh */
+        .caja-artistica {
+            position: relative;
+            background:
+                linear-gradient(165deg, rgba(255, 253, 247, 0.98) 0%, rgba(246, 241, 228, 0.98) 100%);
+            border: 2px solid var(--ico-navy);
+            border-left: 7px solid var(--ico-blue);
+            padding: 24px 22px 20px;
+            margin-bottom: 26px;
+            box-shadow:
+                0 0 0 2px rgba(234, 179, 8, 0.35),
+                8px 8px 0px rgba(12, 36, 84, 0.25);
+        }
+
+        .caja-artistica:nth-of-type(3n+1) {
+            border-left-color: var(--ico-blue);
+            box-shadow:
+                0 0 0 2px rgba(234, 179, 8, 0.4),
+                8px 8px 0px rgba(22, 68, 138, 0.28);
+        }
+
+        .caja-artistica:nth-of-type(3n+2) {
+            border-left-color: var(--ico-red);
+            box-shadow:
+                0 0 0 2px rgba(29, 78, 216, 0.25),
+                8px 8px 0px rgba(185, 28, 44, 0.25);
+        }
+
+        .caja-artistica:nth-of-type(3n) {
+            border-left-color: var(--vg-ochre);
+            box-shadow:
+                0 0 0 2px rgba(234, 179, 8, 0.55),
+                8px 8px 0px rgba(217, 119, 6, 0.28);
+        }
+
+        .caja-artistica legend {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--ico-white);
+            background-color: var(--ico-navy);
+            border: 1.5px solid var(--vg-yellow);
+            padding: 6px 14px;
+            box-shadow: 3px 3px 0px var(--ico-red);
+        }
+
+        .separador-seccion-arte {
+            margin: 34px 0 26px;
+            padding: 14px 18px;
+            background-color: var(--ico-navy);
+            color: var(--bg-panel);
+            border-left: 6px solid var(--vg-yellow);
+            border-right: 6px solid var(--ico-red);
+            box-shadow: 6px 6px 0px rgba(5, 11, 26, 0.45);
+        }
+
+        .separador-seccion-arte h2 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--vg-yellow);
+            margin-bottom: 4px;
+        }
+
+        .separador-seccion-arte p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--ico-white);
+        }
+
+        @media (max-width: 720px) {
+            .galeria-vangogh-trivia {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+
+            .sello-ico img {
+                height: 54px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Variación de pinturas de Vincent van Gogh al fondo -->
+    <div class="galeria-vangogh-trivia" aria-hidden="true">
+        <img class="obra-vangogh" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/960px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="">
+        <img class="obra-vangogh" src="cafe por la noche.jpg" alt="">
+        <img class="obra-vangogh" src="girasoles.jpg" alt="">
+        <img class="obra-vangogh" src="cuqarto de van goh.jpg" alt="">
+        <img class="obra-vangogh" src="lirios.jpg" alt="">
+        <img class="obra-vangogh" src="vangogh.jpg" alt="">
+    </div>
+    <div class="velo-galería-trivia" aria-hidden="true"></div>
+
+    <div class="cabecera-logo-ico">
+        <div class="sello-ico">
+            <img src="ico.jpg" alt="Logotipo ICO">
+            <div class="sello-ico-texto">
+                Evaluación ICO
+                <span>Taller de Diseño Gráfico</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Evaluación de Diseño Gráfico</h1>
+        <p>Responde con criterio técnico y atención al detalle: cada elección revela qué tanto dominas el oficio.</p>
+    </header>
+
+    <main class="contenedor-form">
+        <form action="respuestas test2.html" method="GET">
+
+            <fieldset class="caja-artistica">
+                <legend>Registro del Evaluado</legend>
+                <label for="nombre">Tu nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana López" required>
+            </fieldset>
+
+            <div class="separador-seccion-arte">
+                <h2>Reactivos Técnicos de Diseño Gráfico (76–100)</h2>
+                <p>Identidad visual, composición, tipografía, color, edición de video y producción editorial.</p>
+            </div>
+
+            <!-- Pregunta 76 -->
+            <fieldset class="caja-artistica">
+                <legend>76. ¿Qué es una Identidad visual o Identidad de marca?</legend>
+                <label class="opcion"><input type="radio" name="p76" value="A" required> A) El conjunto de elementos visuales (logotipo, colores, tipografía, estilo gráfico) que representan a una marca</label>
+                <label class="opcion"><input type="radio" name="p76" value="B"> B) Únicamente el nombre legal de la empresa</label>
+                <label class="opcion"><input type="radio" name="p76" value="C"> C) Una factura fiscal</label>
+                <label class="opcion"><input type="radio" name="p76" value="D"> D) El precio de un producto</label>
+            </fieldset>
+
+            <!-- Pregunta 77 -->
+            <fieldset class="caja-artistica">
+                <legend>77. ¿Qué atajo suele reproducir o pausar la reproducción en el monitor de Premiere Pro?</legend>
+                <label class="opcion"><input type="radio" name="p77" value="A" required> A) Barra espaciadora</label>
+                <label class="opcion"><input type="radio" name="p77" value="B"> B) Ctrl + Q</label>
+                <label class="opcion"><input type="radio" name="p77" value="C"> C) F1</label>
+                <label class="opcion"><input type="radio" name="p77" value="D"> D) Alt + F4</label>
+            </fieldset>
+
+            <!-- Pregunta 78 -->
+            <fieldset class="caja-artistica">
+                <legend>78. ¿Qué comando en Photoshop deselecciona una selección activa?</legend>
+                <label class="opcion"><input type="radio" name="p78" value="A" required> A) Ctrl + D (o Cmd + D)</label>
+                <label class="opcion"><input type="radio" name="p78" value="B"> B) Ctrl + Z</label>
+                <label class="opcion"><input type="radio" name="p78" value="C"> C) Ctrl + S</label>
+                <label class="opcion"><input type="radio" name="p78" value="D"> D) Ctrl + E</label>
+            </fieldset>
+
+            <!-- Pregunta 79 -->
+            <fieldset class="caja-artistica">
+                <legend>79. ¿Qué tipo de publicación es especialmente idónea para InDesign?</legend>
+                <label class="opcion"><input type="radio" name="p79" value="A" required> A) Una revista, libro, catálogo o dossier multipágina</label>
+                <label class="opcion"><input type="radio" name="p79" value="B"> B) Un clip de video de 60 fps</label>
+                <label class="opcion"><input type="radio" name="p79" value="C"> C) Una mezcla de música en WAV</label>
+                <label class="opcion"><input type="radio" name="p79" value="D"> D) Un modelo 3D interactivo</label>
+            </fieldset>
+
+            <!-- Pregunta 80 -->
+            <fieldset class="caja-artistica">
+                <legend>80. ¿Qué herramienta de texto en Illustrator permite escribir a lo largo de un trazado o forma?</legend>
+                <label class="opcion"><input type="radio" name="p80" value="A" required> A) Texto de área</label>
+                <label class="opcion"><input type="radio" name="p80" value="B"> B) Texto en trazado</label>
+                <label class="opcion"><input type="radio" name="p80" value="C"> C) Texto vertical</label>
+                <label class="opcion"><input type="radio" name="p80" value="D"> D) Retoque de texto</label>
+            </fieldset>
+
+            <!-- Pregunta 81 -->
+            <fieldset class="caja-artistica">
+                <legend>81. ¿Qué es la Teoría del color en diseño?</legend>
+                <label class="opcion"><input type="radio" name="p81" value="A" required> A) El estudio de cómo se perciben, combinan y armonizan los colores y qué sensaciones transmiten</label>
+                <label class="opcion"><input type="radio" name="p81" value="B"> B) La medición del peso del papel</label>
+                <label class="opcion"><input type="radio" name="p81" value="C"> C) Una regla de ortografía</label>
+                <label class="opcion"><input type="radio" name="p81" value="D"> D) Un formato de compresión de video</label>
+            </fieldset>
+
+            <!-- Pregunta 82 -->
+            <fieldset class="caja-artistica">
+                <legend>82. ¿Qué es la Línea de tiempo (Timeline) en Premiere Pro?</legend>
+                <label class="opcion"><input type="radio" name="p82" value="A" required> A) El espacio donde se organizan, recortan y sincronizan clips de video, audio y gráficos en secuencia</label>
+                <label class="opcion"><input type="radio" name="p82" value="B"> B) El panel para ajustar curvas de color en fotos</label>
+                <label class="opcion"><input type="radio" name="p82" value="C"> C) El menú de exportación de fuentes</label>
+                <label class="opcion"><input type="radio" name="p82" value="D"> D) El visor de archivos RAW</label>
+            </fieldset>
+
+            <!-- Pregunta 83 -->
+            <fieldset class="caja-artistica">
+                <legend>83. ¿Para qué se usa la herramienta Recortar (C) en Photoshop?</legend>
+                <label class="opcion"><input type="radio" name="p83" value="A" required> A) Para ajustar el encuadre, enderezar el horizonte o ampliar el lienzo</label>
+                <label class="opcion"><input type="radio" name="p83" value="B"> B) Para corregir ojos rojos únicamente</label>
+                <label class="opcion"><input type="radio" name="p83" value="C"> C) Para crear trazados vectoriales</label>
+                <label class="opcion"><input type="radio" name="p83" value="D"> D) Para aplicar degradados radiales</label>
+            </fieldset>
+
+            <!-- Pregunta 84 -->
+            <fieldset class="caja-artistica">
+                <legend>84. ¿Cuál es la extensión nativa de un documento de Adobe InDesign?</legend>
+                <label class="opcion"><input type="radio" name="p84" value="A" required> A) .indd</label>
+                <label class="opcion"><input type="radio" name="p84" value="B"> B) .psd</label>
+                <label class="opcion"><input type="radio" name="p84" value="C"> C) .ai</label>
+                <label class="opcion"><input type="radio" name="p84" value="D"> D) .mogrt</label>
+            </fieldset>
+
+            <!-- Pregunta 85 -->
+            <fieldset class="caja-artistica">
+                <legend>85. ¿Qué atajo en Illustrator agrupa los objetos seleccionados?</legend>
+                <label class="opcion"><input type="radio" name="p85" value="A" required> A) Ctrl + G (o Cmd + G)</label>
+                <label class="opcion"><input type="radio" name="p85" value="B"> B) Ctrl + L</label>
+                <label class="opcion"><input type="radio" name="p85" value="C"> C) Ctrl + H</label>
+                <label class="opcion"><input type="radio" name="p85" value="D"> D) Ctrl + J</label>
+            </fieldset>
+
+            <!-- Pregunta 86 -->
+            <fieldset class="caja-artistica">
+                <legend>86. ¿Qué es la Alineación y por qué es importante en diseño?</legend>
+                <label class="opcion"><input type="radio" name="p86" value="A" required> A) La ordenación visual de elementos respecto a ejes o guías comunes para generar orden y conexión</label>
+                <label class="opcion"><input type="radio" name="p86" value="B"> B) Un filtro de desenfoque</label>
+                <label class="opcion"><input type="radio" name="p86" value="C"> C) Una medida de resolución en píxeles</label>
+                <label class="opcion"><input type="radio" name="p86" value="D"> D) Un tipo de impresión en relieve</label>
+            </fieldset>
+
+            <!-- Pregunta 87 -->
+            <fieldset class="caja-artistica">
+                <legend>87. ¿Qué hace la herramienta Selección (V) en la línea de tiempo de Premiere Pro?</legend>
+                <label class="opcion"><input type="radio" name="p87" value="A" required> A) Selecciona, mueve y permite recortar bordes de clips</label>
+                <label class="opcion"><input type="radio" name="p87" value="B"> B) Aplica corrección de color automática</label>
+                <label class="opcion"><input type="radio" name="p87" value="C"> C) Exporta el video</label>
+                <label class="opcion"><input type="radio" name="p87" value="D"> D) Crea subtítulos automáticos</label>
+            </fieldset>
+
+            <!-- Pregunta 88 -->
+            <fieldset class="caja-artistica">
+                <legend>88. ¿Qué modo de color en Photoshop es el estándar para pantallas, monitores y redes sociales?</legend>
+                <label class="opcion"><input type="radio" name="p88" value="A" required> A) RGB</label>
+                <label class="opcion"><input type="radio" name="p88" value="B"> B) CMYK</label>
+                <label class="opcion"><input type="radio" name="p88" value="C"> C) Duotono</label>
+                <label class="opcion"><input type="radio" name="p88" value="D"> D) Mapa de bits</label>
+            </fieldset>
+
+            <!-- Pregunta 89 -->
+            <fieldset class="caja-artistica">
+                <legend>89. ¿Para qué está diseñado principalmente Adobe InDesign?</legend>
+                <label class="opcion"><input type="radio" name="p89" value="A" required> A) Edición fotográfica avanzada</label>
+                <label class="opcion"><input type="radio" name="p89" value="B"> B) Maquetación y diseño editorial (revistas, libros, catálogos, folletos)</label>
+                <label class="opcion"><input type="radio" name="p89" value="C"> C) Montaje de video y audio multipista</label>
+                <label class="opcion"><input type="radio" name="p89" value="D"> D) Modelado arquitectónico 3D</label>
+            </fieldset>
+
+            <!-- Pregunta 90 -->
+            <fieldset class="caja-artistica">
+                <legend>90. ¿Qué comando en Illustrator une dos puntos de ancla abiertos cercanos para cerrar un trazado?</legend>
+                <label class="opcion"><input type="radio" name="p90" value="A" required> A) Unir (Ctrl + J / Cmd + J)</label>
+                <label class="opcion"><input type="radio" name="p90" value="B"> B) Desagrupar (Ctrl + Shift + G)</label>
+                <label class="opcion"><input type="radio" name="p90" value="C"> C) Aislar</label>
+                <label class="opcion"><input type="radio" name="p90" value="D"> D) Invertir</label>
+            </fieldset>
+
+            <!-- Pregunta 91 -->
+            <fieldset class="caja-artistica">
+                <legend>91. ¿Qué es la Repetición o Ritmo visual?</legend>
+                <label class="opcion"><input type="radio" name="p91" value="A" required> A) Reutilizar elementos, colores, formas o estructuras para crear coherencia y unidad en el diseño</label>
+                <label class="opcion"><input type="radio" name="p91" value="B"> B) Borrar un elemento repetido</label>
+                <label class="opcion"><input type="radio" name="p91" value="C"> C) Cambiar la tipografía en cada palabra</label>
+                <label class="opcion"><input type="radio" name="p91" value="D"> D) Girar todo 90 grados</label>
+            </fieldset>
+
+            <!-- Pregunta 92 -->
+            <fieldset class="caja-artistica">
+                <legend>92. ¿Qué es un Corte limpio (Cut) frente a una Transición (como una disolvencia cruzada) en video?</legend>
+                <label class="opcion"><input type="radio" name="p92" value="A" required> A) El corte cambia de un plano a otro de forma directa; la transición mezcla o enlaza ambos planos gradualmente</label>
+                <label class="opcion"><input type="radio" name="p92" value="B"> B) La transición borra el audio</label>
+                <label class="opcion"><input type="radio" name="p92" value="C"> C) El corte cambia la resolución a 4K</label>
+                <label class="opcion"><input type="radio" name="p92" value="D"> D) No hay diferencia</label>
+            </fieldset>
+
+            <!-- Pregunta 93 -->
+            <fieldset class="caja-artistica">
+                <legend>93. ¿Qué ocurre en Photoshop al acoplar capas (Flatten Image)?</legend>
+                <label class="opcion"><input type="radio" name="p93" value="A" required> A) Se combinan todas las capas visibles en una sola capa de fondo, perdiendo la edición por capas separadas</label>
+                <label class="opcion"><input type="radio" name="p93" value="B"> B) Se crean más mesas de trabajo</label>
+                <label class="opcion"><input type="radio" name="p93" value="C"> C) Se aumenta la resolución a 1200 ppi</label>
+                <label class="opcion"><input type="radio" name="p93" value="D"> D) Se traduce el documento</label>
+            </fieldset>
+
+            <!-- Pregunta 94 -->
+            <fieldset class="caja-artistica">
+                <legend>94. ¿Qué son las Columnas y Márgenes en la configuración de página de InDesign?</legend>
+                <label class="opcion"><input type="radio" name="p94" value="A" required> A) Guías estructurales que organizan el ritmo y la alineación del contenido editorial</label>
+                <label class="opcion"><input type="radio" name="p94" value="B"> B) Efectos de sombra para títulos</label>
+                <label class="opcion"><input type="radio" name="p94" value="C"> C) Formatos de audio</label>
+                <label class="opcion"><input type="radio" name="p94" value="D"> D) Capas de video</label>
+            </fieldset>
+
+            <!-- Pregunta 95 -->
+            <fieldset class="caja-artistica">
+                <legend>95. ¿Qué tipo de degradado en Illustrator permite colocar puntos de color libres dentro de una forma?</legend>
+                <label class="opcion"><input type="radio" name="p95" value="A" required> A) Degradado lineal</label>
+                <label class="opcion"><input type="radio" name="p95" value="B"> B) Degradado radial</label>
+                <label class="opcion"><input type="radio" name="p95" value="C"> C) Degradado de forma libre (Freeform Gradient)</label>
+                <label class="opcion"><input type="radio" name="p95" value="D"> D) Degradado de mapa de bits</label>
+            </fieldset>
+
+            <!-- Pregunta 96 -->
+            <fieldset class="caja-artistica">
+                <legend>96. ¿Por qué debe evitarse usar demasiadas tipografías distintas sin criterio en una misma pieza?</legend>
+                <label class="opcion"><input type="radio" name="p96" value="A" required> A) Porque genera ruido visual, resta coherencia y dificulta la lectura</label>
+                <label class="opcion"><input type="radio" name="p96" value="B"> B) Porque el navegador bloquea el diseño</label>
+                <label class="opcion"><input type="radio" name="p96" value="C"> C) Porque aumenta el tamaño de la hoja</label>
+                <label class="opcion"><input type="radio" name="p96" value="D"> D) Porque impide usar mayúsculas</label>
+            </fieldset>
+
+            <!-- Pregunta 97 -->
+            <fieldset class="caja-artistica">
+                <legend>97. ¿Qué hace desactivar/ocultar una pista de video (Toggle Track Output / ojo) en Premiere Pro?</legend>
+                <label class="opcion"><input type="radio" name="p97" value="A" required> A) Oculta temporalmente esa capa visual en el monitor de programa sin borrarla</label>
+                <label class="opcion"><input type="radio" name="p97" value="B"> B) Elimina el archivo del disco duro</label>
+                <label class="opcion"><input type="radio" name="p97" value="C"> C) Reduce el volumen al 0%</label>
+                <label class="opcion"><input type="radio" name="p97" value="D"> D) Cambia la velocidad al doble</label>
+            </fieldset>
+
+            <!-- Pregunta 98 -->
+            <fieldset class="caja-artistica">
+                <legend>98. ¿Qué unidad mide la densidad de píxeles en una imagen o impresión?</legend>
+                <label class="opcion"><input type="radio" name="p98" value="A" required> A) Kbps</label>
+                <label class="opcion"><input type="radio" name="p98" value="B"> B) PPI / PPP (píxeles por pulgada)</label>
+                <label class="opcion"><input type="radio" name="p98" value="C"> C) Hz</label>
+                <label class="opcion"><input type="radio" name="p98" value="D"> D) Pt</label>
+            </fieldset>
+
+            <!-- Pregunta 99 -->
+            <fieldset class="caja-artistica">
+                <legend>99. ¿Qué herramienta en InDesign crea marcos para colocar imágenes o gráficos?</legend>
+                <label class="opcion"><input type="radio" name="p99" value="A" required> A) Marco rectangular (F) / herramientas de marco</label>
+                <label class="opcion"><input type="radio" name="p99" value="B"> B) Cuentagotas (I)</label>
+                <label class="opcion"><input type="radio" name="p99" value="C"> C) Lazo</label>
+                <label class="opcion"><input type="radio" name="p99" value="D"> D) Zoom</label>
+            </fieldset>
+
+            <!-- Pregunta 100 -->
+            <fieldset class="caja-artistica">
+                <legend>100. ¿Qué sucede en Illustrator si escalas una imagen de mapa de bits colocada a un tamaño muy grande?</legend>
+                <label class="opcion"><input type="radio" name="p100" value="A" required> A) Se vuelve más nítida automáticamente</label>
+                <label class="opcion"><input type="radio" name="p100" value="B"> B) Puede pixelarse o perder nitidez según su resolución original</label>
+                <label class="opcion"><input type="radio" name="p100" value="C"> C) Se convierte en vector de inmediato</label>
+                <label class="opcion"><input type="radio" name="p100" value="D"> D) Cambia a modo CMYK sin aviso</label>
+            </fieldset>
+
+            <button type="submit" class="btn">Enviar Respuestas</button>
+        </form>
+
+        <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+    </main>
+
+</body>
+</html>
